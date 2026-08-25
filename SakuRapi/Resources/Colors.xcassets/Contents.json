@@ -1,0 +1,99 @@
+{
+  "colors" : [
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.302",
+          "green" : "0.686",
+          "red" : "0.957"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorMakanan"
+    },
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.200",
+          "green" : "0.478",
+          "red" : "0.239"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorTransport"
+    },
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.200",
+          "green" : "0.584",
+          "red" : "0.910"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorBelanja"
+    },
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.200",
+          "green" : "0.400",
+          "red" : "0.945"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorHiburan"
+    },
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.200",
+          "green" : "0.729",
+          "red" : "0.945"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorKesehatan"
+    },
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.200",
+          "green" : "0.478",
+          "red" : "0.549"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorPendidikan"
+    },
+    {
+      "color" : {
+        "color-space" : "srgb",
+        "components" : {
+          "alpha" : "1.000",
+          "blue" : "0.400",
+          "green" : "0.500",
+          "red" : "0.600"
+        }
+      },
+      "idiom" : "universal",
+      "name" : "ColorLain"
+    }
+  ],
+  "info" : {
+    "author" : "xcode",
+    "version" : 1
+  }
+}

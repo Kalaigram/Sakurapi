@@ -1,0 +1,176 @@
+name: SakuRapi
+options:
+  bundleIdPrefix: com.sakurapi
+  deploymentTarget:
+    iOS: "17.0"
+  minimumXcodeVersion: "15.0"
+  swiftVersion: "5.9"
+  xcodeGenVersion: "2.38.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+  usesTabs: false
+  indentWidth: 2
+  tabWidth: 2
+  newFileNewlineAtEndOfFile: true
+  trimTrailingWhitespace: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+    CLANG_ENABLE_MODULES: "YES"
+    SWIFT_STRICT_CONCURRENCY: "complete"
+    SWIFT_TREAT_WARNINGS_AS_ERRORS: "YES"
+    GCC_WARN_INHIBIT_ALL_WARNINGS: "NO"
+    SWIFT_WARN_LONG_EXPRESSION_TYPE_ANNOTATION: "YES"
+  configs:
+    Debug:
+      SWIFT_OPTIMIZATION_LEVEL: "-Onone"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: "DEBUG"
+      MTL_ENABLE_DEBUG_INFO: "YES"
+      DEBUG_INFORMATION_FORMAT: "dwarf"
+      COPY_PHASE_STRIP: "NO"
+      STRIP_INSTALLED_PRODUCT: "NO"
+    Release:
+      SWIFT_OPTIMIZATION_LEVEL: "-O"
+      SWIFT_ACTIVE_COMPILATION_CONDITIONS: ""
+      MTL_ENABLE_DEBUG_INFO: "NO"
+      DEBUG_INFORMATION_FORMAT: "dwarf-with-dsym"
+      COPY_PHASE_STRIP: "YES"
+      STRIP_INSTALLED_PRODUCT: "YES"
+
+targets:
+  SakuRapi:
+    type: application
+    platform: iOS
+    sources:
+      - path: SakuRapi
+    resources:
+      - path: SakuRapi/Resources/Assets.xcassets
+      - path: SakuRapi/Resources/Colors.xcassets
+      - path: SakuRapi/Resources/Fonts
+      - path: SakuRapi/Resources/Localizable.xcstrings
+    settings:
+      base:
+        INFOPLIST_FILE: SakuRapi/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.sakurapi.app
+        PRODUCT_NAME: SakuRapi
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        ENABLE_PREVIEWS: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+        SUPPORTS_MACCATALYST: "NO"
+        CODE_SIGN_STYLE: "Automatic"
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_LAUNCHIMAGE_NAME: LaunchScreen
+        CORE_DATA_MODEL_OUTPUT_DIR: ""
+    dependencies: []
+    capabilities:
+      appGroups:
+        - group.com.sakurapi.shared
+      camera: true
+      photos: true
+
+  SakuRapiWidget:
+    type: app-extension
+    platform: iOS
+    extensionType: widget
+    sources:
+      - path: SakuRapiWidget
+    resources:
+      - path: SakuRapiWidget/Resources/Assets.xcassets
+    settings:
+      base:
+        INFOPLIST_FILE: SakuRapiWidget/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.sakurapi.app.widget
+        PRODUCT_NAME: SakuRapiWidget
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        GENERATE_INFOPLIST_FILE: "NO"
+        SWIFT_EMIT_LOC_STRINGS: "YES"
+        ENABLE_PREVIEWS: "YES"
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: "Automatic"
+        DEVELOPMENT_TEAM: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    dependencies:
+      - target: SakuRapi
+    capabilities:
+      appGroups:
+        - group.com.sakurapi.shared
+
+  SakuRapiTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: SakuRapiTests
+    settings:
+      base:
+        INFOPLIST_FILE: SakuRapiTests/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.sakurapi.app.tests
+        PRODUCT_NAME: SakuRapiTests
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: "Automatic"
+        DEVELOPMENT_TEAM: ""
+    dependencies:
+      - target: SakuRapi
+
+  SakuRapiUITests:
+    type: bundle.ui-test
+    platform: iOS
+    sources:
+      - path: SakuRapiUITests
+    settings:
+      base:
+        INFOPLIST_FILE: SakuRapiUITests/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.sakurapi.app.uitests
+        PRODUCT_NAME: SakuRapiUITests
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: "Automatic"
+        DEVELOPMENT_TEAM: ""
+    dependencies:
+      - target: SakuRapi
+
+schemes:
+  SakuRapi:
+    build:
+      targets:
+        SakuRapi: all
+        SakuRapiWidget: all
+    test:
+      targets:
+        - SakuRapiTests
+        - SakuRapiUITests
+    run:
+      config: Debug
+    archive:
+      config: Release
+    analyze:
+      config: Debug
+
+  SakuRapiWidget:
+    build:
+      targets:
+        SakuRapiWidget: all
+    run:
+      config: Debug
+      executable: SakuRapi
+
+fileGroups:
+  SakuRapi:
+    - SakuRapi/App
+    - SakuRapi/Core
+    - SakuRapi/Features
+    - SakuRapi/Resources
+  SakuRapiWidget:
+    - SakuRapiWidget
+  SakuRapiTests:
+    - SakuRapiTests
+  SakuRapiUITests:
+    - SakuRapiUITests
+
+packages: []
